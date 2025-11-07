@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard Analítico – Café de Tere</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #f8fafc; color: #1f2937; }
+    h2 { color: #111827; }
+  </style>
+</head>
+<body class="max-w-7xl mx-auto py-6 px-4">
+  <h1 class="text-3xl font-bold text-center mb-6">📊 Dashboard Analítico – Café de Tere</h1>
+
+  <!-- Sentimiento general -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h2 class="text-xl font-semibold mb-3">🧠 Sentimiento General</h2>
+    <p class="text-lg">Sentimiento: <b class="text-blue-700">Neutral</b> (confianza 78%)</p>
+    <p class="mt-2">
+      El sentimiento es <b>polarizado</b>. Una gran parte de usuarios defiende al Café de Tere por su sabor, limpieza y éxito emprendedor, mientras otros lo consideran caro, sobrevalorado y con calidad irregular. Además, se mencionan problemas con los métodos de pago y delivery.
+    </p>
+  </section>
+
+  <!-- Frases clave -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h2 class="text-xl font-semibold mb-3">🔑 Principales Frases y Conceptos</h2>
+    <ul class="list-disc ml-6 text-gray-700">
+      <li>Café de Tere</li>
+      <li>Bolón de Tere</li>
+      <li>Tigrillo</li>
+      <li>Sobrevalorado / caro</li>
+      <li>No aceptan tarjetas (Datafast)</li>
+      <li>Emprendimiento exitoso</li>
+      <li>Relación precio–calidad</li>
+      <li>Limpieza y servicio</li>
+      <li>Delivery con monto mínimo</li>
+      <li>Comparaciones con Amorfino, Rey Bolón, Verde y Café, Sambolón</li>
+    </ul>
+  </section>
+
+  <!-- Entidades -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6 overflow-x-auto">
+    <h2 class="text-xl font-semibold mb-3">🏷️ Entidades más mencionadas</h2>
+    <table class="min-w-full text-sm border">
+      <thead class="bg-gray-100">
+        <tr><th class="border p-2">Entidad</th><th class="border p-2">Tipo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="border p-2">Café de Tere</td><td class="border p-2">Restaurante / Marca</td></tr>
+        <tr><td class="border p-2">Bolón de Tere</td><td class="border p-2">Producto / Plato</td></tr>
+        <tr><td class="border p-2">Teresa Castro Mendoza (Doña Tere)</td><td class="border p-2">Persona / Emprendedora</td></tr>
+        <tr><td class="border p-2">El Universo</td><td class="border p-2">Medio de comunicación</td></tr>
+        <tr><td class="border p-2">Guayaquil (GYE)</td><td class="border p-2">Ciudad</td></tr>
+        <tr><td class="border p-2">MasterChefEcuador</td><td class="border p-2">Programa / Hashtag TV</td></tr>
+        <tr><td class="border p-2">Rey Bolón / Amorfino / Verde y Café / Sambolón</td><td class="border p-2">Restaurantes alternativos</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Gráfico correlaciones -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h2 class="text-xl font-semibold mb-3">📈 Correlación entre variables</h2>
+    <canvas id="corrChart" height="150"></canvas>
+  </section>
+
+  <!-- Heatmap -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h2 class="text-xl font-semibold mb-3">🔥 Actividad semanal (Heatmap)</h2>
+    <canvas id="heatmapChart" height="180"></canvas>
+  </section>
+
+  <!-- Temas y desafíos -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h2 class="text-xl font-semibold mb-3">🎯 Principales Temas y Desafíos Detectados</h2>
+    <ol class="list-decimal ml-6 text-gray-800 space-y-1">
+      <li><b>Precio y percepción de valor:</b> quejas por ser “caro/sobrevalorado”. → Recomendación: rediseñar combos, tamaños S/M/XL y transparencia de precios.</li>
+      <li><b>Calidad y consistencia:</b> diferencias por local. → Estandarizar recetas y control sensorial.</li>
+      <li><b>Medios de pago:</b> falta de tarjetas. → Implementar POS, QR y billeteras.</li>
+      <li><b>Delivery:</b> costos y cobertura. → Optimizar mínimos por zona y alianzas con apps.</li>
+      <li><b>Identidad y comunicación:</b> polarización en redes. → Campañas empáticas y gestión reputacional.</li>
+    </ol>
+    <p class="mt-3 text-gray-600"><b>Conclusión:</b> Las conversaciones muestran oportunidades para mejorar percepción de valor, experiencia y gestión digital, manteniendo la limpieza y autenticidad como ventajas competitivas.</p>
+  </section>
+
+  <!-- Tweets destacados -->
+  <section class="bg-white rounded-xl shadow p-5 mb-6">
+    <h2 class="text-xl font-semibold mb-3">💬 Tweets con mayor engagement</h2>
+    <ul class="list-disc ml-6 text-gray-700">
+      <li>"La señora del Café de Tere es la prueba de que trabajando duro se puede llegar lejos." – <b>332 likes / 81 RTs</b></li>
+      <li>"Soy cliente regular del Café de Tere, pero que no acepten tarjetas es indefendible." – <b>130 likes / 35 RTs</b></li>
+      <li>"Si el Café de Tere te parece caro, anda busca otro bolón chtm" – <b>187 likes / 63 RTs</b></li>
+      <li>"Qué tiro guayaquileños, todo bien en casa?" – <b>10 likes / 3 RTs</b></li>
+    </ul>
+  </section>
+
+  <footer class="text-center text-sm text-gray-500 mt-10">
+    Dashboard generado por análisis de conversación en redes – Data Science Report © 2025
+  </footer>
+
+  <script>
+    // === Correlación followers vs variables ===
+    const corr = {
+      "user.followers_count": 1.0,
+      "user.friends_count": 0.577,
+      "id": -0.145,
+      "favorite_count": 0.374,
+      "retweet_count": 0.128
+    };
+    new Chart(document.getElementById('corrChart'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(corr),
+        datasets: [{
+          label: 'Correlación con followers_count',
+          data: Object.values(corr),
+          backgroundColor: 'rgba(54, 162, 235, 0.6)'
+        }]
+      },
+      options: { scales: { y: { min: -1, max: 1 } } }
+    });
+
+    // === Heatmap (simplificado: picos de actividad por día) ===
+    const dias = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+    const actividad = [2734,1555,1789,265,8,11,7];
+    new Chart(document.getElementById('heatmapChart'), {
+      type: 'bar',
+      data: {
+        labels: dias,
+        datasets: [{
+          label: 'Pico de interacciones por día',
+          data: actividad,
+          backgroundColor: 'rgba(255, 99, 132, 0.6)'
+        }]
+      }
+    });
+  </script>
+</body>
+</html>
